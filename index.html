@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="pt-br"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curiosidades de Programação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+--primary: #7e22ce;
+--bg-body: #f8fafc;
+--bg-card: #ffffff;
+--border-card: #e2e8f0;
+--text-main: #0f172a;
+--text-muted: #475569;
+--accent-heart: #dc2626;
+--accent-like: #2563eb;
+--btn-bg: #f1f5f9;
+--btn-hover: #e2e8f0;
+--tag-bg: #f3e8ff;
+--tag-text: #6b21a8;
+--tag-border: #e9d5ff;
+--header-bg: linear-gradient(135deg, #4c1d95 0%, #6b21a8 50%, #7e22ce 100%);
+}
+
+body.dark-mode {
+--primary: #c084fc;
+--bg-body: #0b0f19;
+--bg-card: #151d2a;
+--border-card: #222f43;
+--text-main: #f8fafc;
+--text-muted: #94a3b8;
+--accent-heart: #f87171;
+--accent-like: #60a5fa;
+--btn-bg: #1a2436;
+--btn-hover: #222f43;
+--tag-bg: #2e1065;
+--tag-text: #e9d5ff;
+--tag-border: #581c87;
+--header-bg: linear-gradient(135deg, #1e1b4b 0%, #311042 50%, #4c1d95 100%);
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: 'Plus Jakarta Sans', sans-serif;
+background-color: var(--bg-body);
+color: var(--text-main);
+line-height: 1.6;
+padding-bottom: 60px;
+transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+header {
+background: var(--header-bg);
+color: #ffffff;
+text-align: center;
+padding: 70px 24px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+margin-bottom: 50px;
+}
+
+header h1 {
+font-size: 2.75rem;
+font-weight: 800;
+letter-spacing: -0.025em;
+margin-bottom: 12px;
+}
+
+header p {
+font-size: 1.2rem;
+color: #cbd5e1;
+font-weight: 400;
+}
+
+main {
+max-width: 1080px;
+margin: 0 auto;
+padding: 0 24px;
+display: flex;
+flex-direction: column;
+gap: 28px;
+}
+
+article {
+background-color: var(--bg-card);
+border-radius: 20px;
+padding: 32px;
+display: flex;
+gap: 32px;
+align-items: center;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+border: 1px solid var(--border-card);
+transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.3s ease;
+}
+
+article:hover {
+transform: translateY(-4px);
+border-color: #3b82f660;
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+article img {
+width: 150px;
+height: 150px;
+object-fit: cover;
+border-radius: 16px;
+flex-shrink: 0;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.conteudo-artigo {
+flex: 1;
+}
+
+.tag-categoria {
+display: inline-block;
+background-color: var(--tag-bg);
+color: var(--tag-text);
+font-size: 0.8rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+padding: 6px 14px;
+border-radius: 20px;
+margin-bottom: 10px;
+border: 1px solid var(--tag-border);
+}
+
+h2 {
+font-size: 1.45rem;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 6px;
+line-height: 1.3;
+}
+
+.artigo-autor {
+font-size: 0.9rem;
+font-weight: 600;
+color: var(--primary);
+margin-bottom: 12px;
+}
+
+.texto-artigo {
+font-size: 1.05rem;
+color: var(--text-muted);
+margin-bottom: 20px;
+}
+
+.acoes {
+display: flex;
+gap: 12px;
+}
+
+button {
+cursor: pointer;
+border: 1px solid var(--border-card);
+background-color: var(--btn-bg);
+color: var(--text-main);
+padding: 10px 20px;
+border-radius: 10px;
+font-weight: 600;
+font-size: 0.95rem;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: all 0.2s ease;
+}
+
+button:hover {
+background-color: var(--btn-hover);
+border-color: #cbd5e1;
+}
+
+button.ativo[aria-label*="Amei"] {
+background-color: #fee2e2;
+border-color: #fca5a5;
+color: var(--accent-heart);
+}
+
+body.dark-mode button.ativo[aria-label*="Amei"] {
+background-color: #450a0a;
+border-color: #991b1b;
+}
+
+button.ativo[aria-label*="Curtir"] {
+background-color: #dbeafe;
+border-color: #93c5fd;
+color: var(--accent-like);
+}
+
+body.dark-mode button.ativo[aria-label*="Curtir"] {
+background-color: #172554;
+border-color: #1e40af;
+}
+
+.bnt-tema-escuro {
+position: fixed;
+bottom: 20px;
+right: 20px;
+border-radius: 50%;
+width: 48px;
+height: 48px;
+padding: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.3rem;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+z-index: 1000;
+}
+
+@media (max-width: 768px) {
+article {
+flex-direction: column;
+align-items: flex-start;
+padding: 24px;
+}
+
+article img {
+width: 100%;
+height: 220px;
+}
+
+header h1 {
+font-size: 2.1rem;
+}
+}
+</style></head><body class="dark-mode">
+<header>
+<h1>Curiosidades de Programação</h1>
+<p>Fatos marcantes, histórias e segredos do universo da tecnologia.</p>
+</header>
+<main>
+<article>
+<img src="inseto.png" alt="Placa de circuito impresso com componentes eletrônicos">
+<div class="conteudo-artigo">
+<span class="tag-categoria">História Tech</span>
+<h2>O primeiro 'bug' de computador foi um inseto real</h2>
+<p class="artigo-autor">Por Maria T</p>
+<p class="texto-artigo">Em 1947, operadores do computador Mark II na Universidade de Harvard encontraram uma mariposa presa em um dos relés, causando uma falha no sistema. O inseto foi colado no diário de bordo com a anotação: <em>'primeiro caso real de bug sendo encontrado'</em>.</p>
+<div class="acoes">
+<button aria-label="Amei este artigo">❤️ <span>0</span></button>
+<button aria-label="Curtir este artigo">👍 <span>0</span></button>
+</div>
+</div>
+</article>
+
+<article>
+<img src="python.png" alt="Código de programação em tela com temática Python">
+<div class="conteudo-artigo">
+<span class="tag-categoria">Linguagens</span>
+<h2>A origem do nome da linguagem Python</h2>
+<p class="artigo-autor">Por Maria T</p>
+<p class="texto-artigo">Muitos acham que o nome vem da cobra píton, mas o seu criador, Guido van Rossum, inspirou-se no famoso grupo de comédia britânico <em>Monty Python's Flying Circus</em> enquanto desenvolvia a linguagem no final dos anos 80.</p>
+<div class="acoes">
+<button aria-label="Amei este artigo">❤️ <span>0</span></button>
+<button aria-label="Curtir este artigo">👍 <span>0</span></button>
+</div>
+</div>
+</article>
+
+<article>
+<img src="avião.png" alt="Painel tecnológico de um carro moderno">
+<div class="conteudo-artigo">
+<span class="tag-categoria">Software & Hardware</span>
+<h2>Carros modernos têm mais linhas de código que um avião</h2>
+<p class="artigo-autor">Por Maria T</p>
+<p class="texto-artigo">Um carro moderno de luxo pode conter mais de 100 milhões de linhas de código de software para gerenciar desde o motor até a multimídia! Para comparação, um caça F-35 possui cerca de 24 milhões de linhas.</p>
+<div class="acoes">
+<button aria-label="Amei este artigo">❤️ <span>0</span></button>
+<button aria-label="Curtir este artigo">👍 <span>0</span></button>
+</div>
+</div>
+</article>
+
+<article>
+<img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" alt="Fórmulas matemáticas e algoritmos em um quadro">
+<div class="conteudo-artigo">
+<span class="tag-categoria">Pioneiros</span>
+<h2>A primeira pessoa programadora da história foi Ada Lovelace</h2>
+<p class="artigo-autor">Por Maria T</p>
+<p class="texto-artigo">No século XIX, a matemática Ada Lovelace escreveu o primeiro algoritmo destinado a ser processado por uma máquina (a Máquina Analítica de Charles Babbage), tornando-se pioneira no desenvolvimento de software.</p>
+<div class="acoes">
+<button aria-label="Amei este artigo">❤️ <span>0</span></button>
+<button aria-label="Curtir este artigo">👍 <span>0</span></button>
+</div>
+</div>
+</article>
+
+<article>
+<img src="empilhamento.png" alt="Vista da Terra a partir do espaço com conexões tecnológicas">
+<div class="conteudo-artigo">
+<span class="tag-categoria">Exploração Espacial</span>
+<h2>O código que levou o homem à Lua era empilhado da sua altura</h2>
+<p class="artigo-autor">Por Maria T</p>
+<p class="texto-artigo">Margaret Hamilton, diretora de engenharia de software da NASA para o projeto Apollo 11, ficou famosa por uma foto ao lado de pilhas de documentos impressos contendo o código de navegação que permitiu o pouso seguro na Lua em 1969.</p>
+<div class="acoes">
+<button aria-label="Amei este artigo">❤️ <span>0</span></button>
+<button aria-label="Curtir este artigo">👍 <span>0</span></button>
+</div>
+</div>
+</article>
+
+<!-- 6º Artigo (Última imagem atualizada) -->
+<article>
+<img src="primeiro computadoe.png" alt="Máquina de jogos eletrônicos estilo retrô com luzes neon">
+<div class="conteudo-artigo">
+<span class="tag-categoria">Games</span>
+<h2>O primeiro videogame digital de computador foi criado em 1962</h2>
+<p class="artigo-autor">Por Maria T</p>
+<p class="texto-artigo">Desenvolvido por Steve Russell e sua equipe no MIT, o jogo <em>Spacewar!</em> permitia que dois jogadores controlassem naves espaciais travando um duelo em um computador PDP-1 de tamanho colossal.</p>
+<div class="acoes">
+<button aria-label="Amei este artigo">❤️ <span>0</span></button>
+<button aria-label="Curtir este artigo">👍 <span>0</span></button>
+</div>
+</div>
+</article>
+
+<button class="bnt-tema-escuro" aria-label="Alternar Tema">🌗</button>
+</main>
+
+<script>
+const botoesAcoes = document.querySelectorAll(".acoes button");
+
+botoesAcoes.forEach(botao => {
+botao.addEventListener("click", () => {
+let texto = botao.querySelector("span");
+let contador = Number(texto.textContent);
+
+if (botao.classList.contains("ativo")) {
+botao.classList.remove("ativo");
+texto.textContent = contador - 1;
+} else {
+botao.classList.add("ativo");
+texto.textContent = contador + 1;
+}
+});
+});
+
+const btnTema = document.querySelector(".bnt-tema-escuro");
+btnTema.addEventListener("click", () => {
+document.body.classList.toggle("dark-mode");
+});
+</script></body></html>
